@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미혜쌤과 함께하는 두근두근 3-5반 랜덤 자리배치</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>미혜쌤과 함께하는<br>두근두근 3-5반 랜덤 자리배치</h1>
+        </header>
+
+        <main>
+            <div class="controls">
+                <div class="file-upload-wrapper">
+                    <input type="file" id="csvFile" accept=".csv">
+                    <label for="csvFile" class="neo-button">📂 학생 명단 CSV 업로드</label>
+                    <span id="fileName">선택된 파일 없음</span>
+                </div>
+                <button id="startBtn" class="neo-button primary" disabled>🎰 자리배치 시작!</button>
+                <button id="resetBtn" class="neo-button secondary">🔄 초기화</button>
+            </div>
+
+            <div class="screen-board">
+                <div class="teacher-desk">👩‍🏫 교탁</div>
+                <div id="seatGrid" class="seat-grid">
+                    <!-- Seats will be generated here -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Audio Elements -->
+    <audio id="spinSound" src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3" loop></audio>
+    <audio id="successSound" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

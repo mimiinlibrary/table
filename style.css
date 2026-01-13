@@ -1,0 +1,196 @@
+:root {
+    --bg-color: #f0f0f0;
+    --primary-color: #FF5D5D; /* Red */
+    --secondary-color: #5D9BFF; /* Blue */
+    --accent-color: #FFE600; /* Yellow */
+    --text-color: #000000;
+    --border-color: #000000;
+    --border-width: 3px;
+    --shadow-offset: 4px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+    background-color: var(--accent-color);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--border-color);
+    padding: 20px;
+    margin-bottom: 30px;
+    display: inline-block;
+    transform: rotate(-1deg);
+}
+
+.controls {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: white;
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.neo-button {
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--border-color);
+    cursor: pointer;
+    transition: all 0.1s ease;
+    background-color: white;
+    text-transform: uppercase;
+}
+
+.neo-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--border-color);
+}
+
+.neo-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--border-color);
+}
+
+.neo-button.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.neo-button.primary:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--border-color);
+}
+
+.neo-button.secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.teacher-desk {
+    width: 200px;
+    margin: 0 auto 30px;
+    padding: 15px;
+    background-color: #333;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--border-color);
+    border-radius: 10px;
+}
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.seat {
+    aspect-ratio: 4/3;
+    background-color: white;
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    position: relative;
+    cursor: help;
+    transition: transform 0.2s;
+}
+
+.seat:hover {
+    transform: scale(1.05);
+    z-index: 10;
+    background-color: #fff9c4;
+}
+
+.seat.rolling {
+    background-color: var(--accent-color);
+    animation: pulse 0.1s infinite;
+}
+
+.seat.assigned {
+    background-color: #e8f5e9;
+}
+
+.tooltip {
+    visibility: hidden;
+    width: 200px;
+    background-color: black;
+    color: #fff;
+    text-align: left;
+    border-radius: 6px;
+    padding: 10px;
+    position: absolute;
+    z-index: 100;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    font-weight: normal;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    line-height: 1.4;
+}
+
+.seat:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: black transparent transparent transparent;
+}
+
+#fileName {
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
